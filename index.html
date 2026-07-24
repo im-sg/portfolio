@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Gangadhar — Full-Stack Developer</title>
+    <meta name="description" content="Full-stack developer with 6+ years of experience crafting SaaS platforms, internal tools, and AI-powered products. Experienced in managing servers, cloud infrastructure, DevOps, and CI/CD pipelines.">
+    <meta name="keywords" content="Full-Stack Developer, Software Engineer, React, Python, FastAPI, Node.js, AWS, DevOps, CI/CD, Docker, Atlassian Forge">
+    <meta name="author" content="Sai Gangadhar">
+    <meta property="og:title" content="Sai Gangadhar — Full-Stack Developer">
+    <meta property="og:description" content="Full-stack developer with 6+ years of experience crafting SaaS platforms, internal tools, and AI-powered products — from idea to production.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- STUDIO SILK PRELOADER WITH CIRCULAR PROGRESS RING AROUND SG -->
+    <div id="loaderScreen" class="loader-screen">
+        <div class="loader-aura-orb-1"></div>
+        <div class="loader-aura-orb-2"></div>
+
+        <!-- Radial SVG Loading Ring surrounding Monogram -->
+        <div class="loader-ring-wrapper">
+            <svg class="loader-circular-svg" viewBox="0 0 120 120">
+                <circle class="loader-ring-track" cx="60" cy="60" r="54" />
+                <circle class="loader-ring-progress" id="loaderRingProgress" cx="60" cy="60" r="54" />
+            </svg>
+
+            <!-- Inner Monogram + Live Percentage Badge -->
+            <div class="loader-silk-badge">
+                <span class="loader-silk-monogram">S<span class="loader-silk-accent">G</span></span>
+                <span class="loader-live-pct" id="loaderCount">0%</span>
+            </div>
+        </div>
+
+        <!-- Telemetry Status Info -->
+        <div class="loader-silk-box">
+            <span class="loader-silk-tag">STUDIO // SAI GANGADHAR</span>
+            <div class="loader-silk-status" id="tStatus">INITIALIZING PORTFOLIO...</div>
+        </div>
+    </div>
+
+    <!-- DEV COMMAND PALETTE (CMD+K MODAL) -->
+    <div id="cmdModal" class="cmd-modal-overlay" aria-hidden="true">
+        <div class="cmd-modal-box">
+            <div class="cmd-search-input-wrap">
+                <span class="cmd-icon">🔍</span>
+                <input type="text" class="cmd-search-input" id="cmdInput" placeholder="Type a command or jump to section..." autofocus>
+                <span class="cmd-key-badge">ESC to close</span>
+            </div>
+            <ul class="cmd-options-list" id="cmdList">
+                <li class="cmd-option-item" data-action="#projects">
+                    <div class="cmd-option-left"><span>🎯</span> <span>Go to Featured Projects</span></div>
+                    <span class="cmd-key-badge">Press 1</span>
+                </li>
+                <li class="cmd-option-item" data-action="#experience">
+                    <div class="cmd-option-left"><span>💼</span> <span>Go to Work Experience</span></div>
+                    <span class="cmd-key-badge">Press 2</span>
+                </li>
+                <li class="cmd-option-item" data-action="#skills">
+                    <div class="cmd-option-left"><span>💻</span> <span>View Technology Stack &amp; Tools</span></div>
+                    <span class="cmd-key-badge">Press 3</span>
+                </li>
+                <li class="cmd-option-item" data-action="#about">
+                    <div class="cmd-option-left"><span>👤</span> <span>View Background &amp; Bio</span></div>
+                    <span class="cmd-key-badge">Press 4</span>
+                </li>
+                <li class="cmd-option-item" data-action="#contact">
+                    <div class="cmd-option-left"><span>✉️</span> <span>Contact &amp; Connect</span></div>
+                    <span class="cmd-key-badge">Press 5</span>
+                </li>
+                <li class="cmd-option-item" data-url="https://github.com/im-sg">
+                    <div class="cmd-option-left"><span>🐙</span> <span>Open GitHub Profile</span></div>
+                    <span class="cmd-key-badge">Press 6</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DEV STATUS PILL (BOTTOM LEFT) -->
+    <div class="dev-status-pill">
+        <span class="dev-status-dot"></span>
+        <span>SYS: READY &bull; <span id="scrollPct">0%</span></span>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- FLOATING PILL NAVBAR -->
+    <div class="navbar-wrapper">
+        <nav class="navbar" id="navbar">
+            <!-- Left Logo -->
+            <a href="#home" class="brand-logo">
+                <span>SG</span><span class="brand-dot">.</span>
+            </a>
+            
+            <!-- Center Navigation Links -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link nav-mobile-cta">Contact Me</a></li>
+            </ul>
+
+            <!-- Right Action Group (Cmd+K & Contact Button) -->
+            <div class="nav-right-group">
+                <button class="cmd-k-btn" id="openCmdBtn" title="Open Developer Command Palette">
+                    <span>⌘K</span>
+                </button>
+                <a href="#contact" class="nav-cta-black nav-desktop-only">Contact</a>
+                
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+                    <span class="toggle-bar"></span>
+                    <span class="toggle-bar"></span>
+                    <span class="toggle-bar"></span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+        <div class="container">
+            <div class="hero-container">
+                <!-- Avatar Ring -->
+                <div class="hero-avatar-wrap reveal">
+                    <div class="hero-avatar-ring">
+                        <span class="avatar-monogram">S<span class="avatar-monogram-accent">G</span></span>
+                    </div>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="hero-status-pill reveal">
+                    <span class="status-dot-green"></span>
+                    <span>Available for projects</span>
+                </div>
+
+                <!-- Greeting -->
+                <p class="hero-greeting reveal">Hi, I'm</p>
+
+                <!-- Name Title -->
+                <h1 class="hero-name-title reveal" id="heroNameTitle">Sai Gangadhar</h1>
+
+                <!-- Subtitle Typewriter Line (I build [animation]) -->
+                <div class="hero-typed-sub reveal">
+                    I build <span class="typed-accent-color" id="typedText"></span>
+                </div>
+
+                <!-- Simple Tagline -->
+                <p class="hero-tagline-desc reveal">
+                    Full-stack developer crafting SaaS platforms, internal tools, and AI-powered products &mdash; from idea to production. Experienced in managing servers, cloud infrastructure, DevOps, and CI/CD pipelines.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="hero-buttons-row reveal">
+                    <a href="#projects" class="btn-black-pill">
+                        <span>View Projects</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a href="https://github.com/im-sg" target="_blank" rel="noopener noreferrer" class="btn-white-pill">
+                        <span>GitHub</span>
+                    </a>
+                    <a href="#contact" class="btn-white-pill">
+                        <span>Contact</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESTRUCTURED ULTRA-CLEAN ABOUT SECTION (Inspired by devmahesh.com) -->
+    <section id="about" class="section-wrapper">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-subtitle">About Me</span>
+                <h2 class="section-title">Crafting full-stack web applications &amp; reliable cloud systems.</h2>
+            </div>
+
+            <div class="about-clean-grid">
+                <div class="about-text-col reveal">
+                    <p class="about-lead">
+                        I am a <strong>Full-Stack Developer</strong> with <strong>6+ years of experience</strong> building modern web applications, SaaS platforms, and high-concurrency systems.
+                    </p>
+                    <p class="about-body">
+                        My expertise spans full-stack web development (React, Python, FastAPI, TypeScript, Node.js) alongside cloud server management, Docker containerization, and automated CI/CD pipelines on AWS. I also build custom Atlassian Forge extensions and automate enterprise workflows for scale.
+                    </p>
+                </div>
+
+                <div class="about-stats-col reveal">
+                    <div class="about-stat-card">
+                        <span class="stat-number">6+</span>
+                        <span class="stat-label">Years Engineering Experience</span>
+                    </div>
+                    <div class="about-stat-card">
+                        <span class="stat-number">198K+</span>
+                        <span class="stat-label">Active Users Supported</span>
+                    </div>
+                    <div class="about-stat-card">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime Infrastructure</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-focus-pills-row reveal">
+                <div class="about-focus-pill">💻 Full-Stack Web Applications</div>
+                <div class="about-focus-pill">⚡ SaaS &amp; Internal Developer Tools</div>
+                <div class="about-focus-pill">☁️ AWS Cloud &amp; Server Infrastructure</div>
+                <div class="about-focus-pill">🚀 DevOps &amp; Automated CI/CD</div>
+                <div class="about-focus-pill">🤖 AI Integrations &amp; Atlassian Forge</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK TRACK RECORD -->
+    <section id="experience" class="section-wrapper">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-subtitle">Experience</span>
+                <h2 class="section-title">Work Track Record</h2>
+            </div>
+
+            <div class="exp-list">
+                <!-- Mercor -->
+                <div class="exp-card exp-card-present reveal">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-role-title">Senior Software Developer</h3>
+                            <div class="exp-company-name">Mercor &middot; Chicago, IL (Remote)</div>
+                        </div>
+                        <span class="exp-date-pill exp-date-pill-active">Jan 2026 &mdash; Present</span>
+                    </div>
+                    <ul class="exp-list-bullets">
+                        <li>Built full-stack features using Python, FastAPI, TypeScript, and React with responsive UIs and optimized backend API endpoints.</li>
+                        <li>Engineered custom Atlassian Forge apps (UI Kit, Custom UI, Forge Functions, Storage APIs) extending Jira &amp; Confluence Cloud.</li>
+                        <li>Developed end-to-end AI/ML data ingestion pipelines, model integrations, and FastAPI microservices deployed on AWS.</li>
+                        <li>Implemented secure AI integration patterns, addressing AI observability, governance, privacy controls, and secure data flow.</li>
+                        <li>Built agent-style automation, custom web triggers, and REST API integrations connecting MS Teams and ServiceNow with Docker CI/CD.</li>
+                    </ul>
+                    <div class="tech-tag-row">
+                        <span class="tech-tag-pill">Python</span>
+                        <span class="tech-tag-pill">FastAPI</span>
+                        <span class="tech-tag-pill">TypeScript</span>
+                        <span class="tech-tag-pill">React</span>
+                        <span class="tech-tag-pill">AI/ML Pipelines</span>
+                        <span class="tech-tag-pill">Atlassian Forge</span>
+                        <span class="tech-tag-pill">AWS</span>
+                        <span class="tech-tag-pill">Docker</span>
+                        <span class="tech-tag-pill">REST APIs</span>
+                    </div>
+                </div>
+
+                <!-- Bosch -->
+                <div class="exp-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-role-title">Senior Software Engineer</h3>
+                            <div class="exp-company-name">Bosch Global Software Technologies &middot; Hyderabad, India</div>
+                        </div>
+                        <span class="exp-date-pill">Mar 2022 &mdash; Dec 2023</span>
+                    </div>
+                    <ul class="exp-list-bullets">
+                        <li>Developed full-stack internal developer portals and administrative tools using Python, JavaScript, and REST APIs.</li>
+                        <li>Managed platform server infrastructure for <strong>198K+ active users</strong> across 20+ Data Center nodes with <strong>99.9% uptime</strong>.</li>
+                        <li>Engineered Groovy &amp; Python automation scripts and REST APIs, cutting manual administrative overhead by <strong>60%</strong>.</li>
+                        <li>Orchestrated AWS cloud infrastructure (EC2, S3, RDS), Terraform scripts, Ansible playbooks, and Docker containerization.</li>
+                        <li>Configured enterprise Splunk and Grafana monitoring pipelines, performing root-cause analysis and reducing MTTR by <strong>26%</strong>.</li>
+                    </ul>
+                    <div class="tech-tag-row">
+                        <span class="tech-tag-pill">Python</span>
+                        <span class="tech-tag-pill">JavaScript</span>
+                        <span class="tech-tag-pill">Groovy</span>
+                        <span class="tech-tag-pill">AWS</span>
+                        <span class="tech-tag-pill">Terraform</span>
+                        <span class="tech-tag-pill">Docker</span>
+                        <span class="tech-tag-pill">Ansible</span>
+                        <span class="tech-tag-pill">Splunk</span>
+                        <span class="tech-tag-pill">REST APIs</span>
+                    </div>
+                </div>
+
+                <!-- Wipro -->
+                <div class="exp-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-role-title">Senior Software Engineer</h3>
+                            <div class="exp-company-name">Wipro &middot; Pune, India</div>
+                        </div>
+                        <span class="exp-date-pill">Jun 2019 &mdash; Feb 2022</span>
+                    </div>
+                    <ul class="exp-list-bullets">
+                        <li>Built full-stack web integration tools and automated developer portals using JavaScript, Python, and RESTful web services.</li>
+                        <li>Configured <strong>250+ project environments</strong>, custom workflow schemes, and role-based access security across staging &amp; production servers.</li>
+                        <li>Developed custom Python &amp; JS REST API integrations for Atlassian Access SSO, saving <strong>15+ engineering hours weekly</strong>.</li>
+                        <li>Automated continuous integration and deployment pipelines via Jenkins, Bitbucket &amp; GitLab CI/CD, reducing deployment errors by <strong>45%</strong>.</li>
+                        <li>Managed Linux server provisioning, database backups, and security patching across enterprise staging environments.</li>
+                    </ul>
+                    <div class="tech-tag-row">
+                        <span class="tech-tag-pill">JavaScript</span>
+                        <span class="tech-tag-pill">Python</span>
+                        <span class="tech-tag-pill">REST APIs</span>
+                        <span class="tech-tag-pill">Jenkins</span>
+                        <span class="tech-tag-pill">GitLab CI</span>
+                        <span class="tech-tag-pill">Linux</span>
+                    </div>
+                </div>
+
+                <!-- AVR -->
+                <div class="exp-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <h3 class="exp-role-title">Full Stack Developer</h3>
+                            <div class="exp-company-name">AVR Web Consulting &middot; Visakhapatnam, India</div>
+                        </div>
+                        <span class="exp-date-pill">May 2018 &mdash; May 2019</span>
+                    </div>
+                    <ul class="exp-list-bullets">
+                        <li>Developed responsive full-stack web applications using JavaScript, PHP, HTML5, CSS3, and MySQL backends.</li>
+                        <li>Designed relational database schemas, written complex SQL queries, and optimized database indexing for fast page response.</li>
+                        <li>Built RESTful API endpoints and integrated third-party web services for client web applications.</li>
+                        <li>Performed cross-browser testing, UI debugging, and code refactoring to improve frontend rendering speed.</li>
+                    </ul>
+                    <div class="tech-tag-row">
+                        <span class="tech-tag-pill">JavaScript</span>
+                        <span class="tech-tag-pill">PHP</span>
+                        <span class="tech-tag-pill">MySQL</span>
+                        <span class="tech-tag-pill">HTML5/CSS3</span>
+                        <span class="tech-tag-pill">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELECTED PROJECTS SECTION -->
+    <section id="projects" class="section-wrapper">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-subtitle">Projects</span>
+                <h2 class="section-title">Featured Work</h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Featured Project -->
+                <div class="proj-card proj-card-lg reveal">
+                    <div class="proj-banner proj-banner-1">
+                        <span class="proj-icon">🎯</span>
+                        <div class="proj-banner-overlay">
+                            <a href="https://github.com/im-sg" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                                Visit Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                    <div class="proj-content">
+                        <div class="proj-badges">
+                            <span class="proj-badge proj-badge-featured">⭐ Featured Project</span>
+                            <span class="proj-badge">AI / Machine Learning</span>
+                            <span class="proj-badge">Live on AWS</span>
+                        </div>
+                        <h3 class="proj-title">Intelligent Career Guidance Platform</h3>
+                        <p class="proj-desc">
+                            Machine learning role recommendation system deployed on AWS with under 300ms API response time. Features automated resume parsing, scikit-learn recommendation pipeline, FastAPI backend, and containerized deployment.
+                        </p>
+                        <div class="tech-tag-row">
+                            <span class="tech-tag-pill">Python</span>
+                            <span class="tech-tag-pill">FastAPI</span>
+                            <span class="tech-tag-pill">React</span>
+                            <span class="tech-tag-pill">scikit-learn</span>
+                            <span class="tech-tag-pill">AWS</span>
+                            <span class="tech-tag-pill">Docker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OpenTable Clone -->
+                <div class="proj-card reveal">
+                    <div class="proj-banner">
+                        <span class="proj-icon">🍽️</span>
+                        <div class="proj-banner-overlay">
+                            <a href="https://github.com/im-sg" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                                Visit Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                    <div class="proj-content">
+                        <div class="proj-badges">
+                            <span class="proj-badge">Full Stack Web</span>
+                        </div>
+                        <h3 class="proj-title">OpenTable Reservation Platform</h3>
+                        <p class="proj-desc">
+                            Full-stack restaurant booking application with real-time seat availability, role-based access control, authentication, and Docker containerization.
+                        </p>
+                        <div class="tech-tag-row">
+                            <span class="tech-tag-pill">Full Stack</span>
+                            <span class="tech-tag-pill">Docker</span>
+                            <span class="tech-tag-pill">Auth</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diabetes Detection -->
+                <div class="proj-card reveal">
+                    <div class="proj-banner">
+                        <span class="proj-icon">🧪</span>
+                        <div class="proj-banner-overlay">
+                            <a href="https://github.com/im-sg" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
+                                Visit Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                    <div class="proj-content">
+                        <div class="proj-badges">
+                            <span class="proj-badge">ML Pipeline</span>
+                        </div>
+                        <h3 class="proj-title">Diabetes Detection Pipeline</h3>
+                        <p class="proj-desc">
+                            Reproducible machine learning data pipeline for early risk detection. Includes data ingestion, preprocessing, automated model evaluation, and API endpoint.
+                        </p>
+                        <div class="tech-tag-row">
+                            <span class="tech-tag-pill">Python</span>
+                            <span class="tech-tag-pill">scikit-learn</span>
+                            <span class="tech-tag-pill">Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS & TOOLS SECTION -->
+    <section id="skills" class="section-wrapper">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-subtitle">Skills &amp; Tools</span>
+                <h2 class="section-title">Technology Stack</h2>
+            </div>
+
+            <div class="stack-grid">
+                <!-- Full-Stack & Languages -->
+                <div class="stack-card reveal">
+                    <h3 class="stack-title">💻 Full-Stack Languages &amp; Frameworks</h3>
+                    <div class="stack-pills">
+                        <span class="stack-pill">Python</span>
+                        <span class="stack-pill">JavaScript</span>
+                        <span class="stack-pill">TypeScript</span>
+                        <span class="stack-pill">React</span>
+                        <span class="stack-pill">FastAPI</span>
+                        <span class="stack-pill">Node.js</span>
+                        <span class="stack-pill">Groovy</span>
+                        <span class="stack-pill">Java</span>
+                        <span class="stack-pill">HTML5 &amp; CSS3</span>
+                        <span class="stack-pill">REST APIs</span>
+                    </div>
+                </div>
+
+                <!-- Servers, DevOps & CI/CD -->
+                <div class="stack-card reveal">
+                    <h3 class="stack-title">☁️ Servers, Systems &amp; DevOps</h3>
+                    <div class="stack-pills">
+                        <span class="stack-pill">AWS (EC2, S3, RDS, Lambda)</span>
+                        <span class="stack-pill">Linux Server Administration</span>
+                        <span class="stack-pill">Docker</span>
+                        <span class="stack-pill">Kubernetes</span>
+                        <span class="stack-pill">Terraform</span>
+                        <span class="stack-pill">Ansible</span>
+                        <span class="stack-pill">Jenkins</span>
+                        <span class="stack-pill">GitLab CI / GitHub Actions</span>
+                        <span class="stack-pill">Splunk &amp; Grafana Observability</span>
+                    </div>
+                </div>
+
+                <!-- AI & Atlassian -->
+                <div class="stack-card reveal">
+                    <h3 class="stack-title">🤖 AI &amp; Atlassian Automation</h3>
+                    <div class="stack-pills">
+                        <span class="stack-pill">OpenAI API</span>
+                        <span class="stack-pill">AI Agent Workflows</span>
+                        <span class="stack-pill">Atlassian Forge (UI Kit &amp; Custom UI)</span>
+                        <span class="stack-pill">Forge Functions &amp; Storage APIs</span>
+                        <span class="stack-pill">ScriptRunner</span>
+                        <span class="stack-pill">Jira &amp; Confluence Administration</span>
+                        <span class="stack-pill">scikit-learn</span>
+                    </div>
+                </div>
+
+                <!-- Databases & Backend Tools -->
+                <div class="stack-card reveal">
+                    <h3 class="stack-title">🗄️ Databases &amp; Developer Tools</h3>
+                    <div class="stack-pills">
+                        <span class="stack-pill">PostgreSQL</span>
+                        <span class="stack-pill">MySQL</span>
+                        <span class="stack-pill">SQLite</span>
+                        <span class="stack-pill">Git &amp; GitHub</span>
+                        <span class="stack-pill">Postman / Insomnia</span>
+                        <span class="stack-pill">VS Code / Cursor</span>
+                        <span class="stack-pill">Nginx</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION WITH FORMSFREE (xykrbyba) -->
+    <section id="contact" class="section-wrapper">
+        <div class="container">
+            <div class="contact-card reveal">
+                <h2 class="contact-title">Let's Connect</h2>
+                <p class="contact-sub">Feel free to reach out directly via social profiles or send a message in the form below.</p>
+                
+                <div class="contact-row">
+                    <a href="mailto:boddetisaigangadhar@gmail.com" class="contact-btn" id="link-email">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/saib98/" target="_blank" rel="noopener noreferrer" class="contact-btn" id="link-linkedin">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/im-sg" target="_blank" rel="noopener noreferrer" class="contact-btn" id="link-github">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+
+                <!-- Clean Form submitting via Formspree -->
+                <form id="contactForm" class="contact-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contactName" class="form-label">Your Name</label>
+                            <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Alex Morgan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail" class="form-label">Your Email</label>
+                            <input type="email" id="contactEmail" name="email" class="form-input" placeholder="e.g. alex@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactSubject" class="form-label">Subject / Purpose</label>
+                        <input type="text" id="contactSubject" name="subject" class="form-input" placeholder="e.g. Project Inquiry / Collaboration" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactMessage" class="form-label">Message / Note</label>
+                        <textarea id="contactMessage" name="message" rows="4" class="form-textarea" placeholder="Write your message or note here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit-contact" id="submitBtn">
+                        <span>Send Message</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    </button>
+
+                    <div class="form-status-msg" id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-flex">
+                <span>&copy; 2026 Sai Gangadhar</span>
+                <span>Full-Stack Developer &bull; Systems &amp; DevOps</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
