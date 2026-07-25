@@ -287,7 +287,7 @@ const typedEl = document.getElementById('typedText');
 const phrases = [
   'web applications',
   'SaaS platforms',
-  'AI-powered products',
+  'AI-powered products & agents',
   'cloud infrastructure',
   'automated CI/CD pipelines'
 ];
